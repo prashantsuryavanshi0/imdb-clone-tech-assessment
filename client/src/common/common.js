@@ -40,7 +40,7 @@ const Common = () => {
       }
 
       if (err?.response?.status === 500) {
-        if (setLoading) setLoading(true);
+        if (setLoading) setLoading(false);
         return;
       }
     } finally {
@@ -109,7 +109,7 @@ const Common = () => {
     dispatch(showToastWithTimeout(toastMessage));
   };
   const onClose = () => {
-    setToast({ message: "", type: "" });
+  dispatch(showToastWithTimeout({ message: "", type: "" }));
   };
 
   return {
